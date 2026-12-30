@@ -1,0 +1,24 @@
+{
+  "url": "https://futebolholandes.blog.br",
+  "gscCode": "",
+  "indexNowKey": "7e7df53ca96cf2f03884bb80fe4d1eb2",
+  "disallow": [
+    "/admin"
+  ],
+  "keepSitemap": true,
+  "pages": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/eredivisie",
+      "title": "Eredivisie: notícias e classificação | Futebol Holandês",
+      "description": "Eredivisie em português: notícias, classificação e tudo sobre Ajax, PSV, Feyenoord e os clubes do campeonato holandês."
+    },
+    {
+      "path": "/selecao-holandesa",
+      "title": "Seleção Holandesa: notícias e jogos | Futebol Holandês",
+      "description": "Seleção Holandesa em português: notícias da Oranje, convocação, próximos jogos, artilheiros e Nations League."
+    }
+  ]
+}

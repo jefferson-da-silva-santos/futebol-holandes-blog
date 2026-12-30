@@ -21,6 +21,7 @@ import {
 import { useToast, ToastProvider } from "./utils/toast";
 import { resolveLink } from "./utils/links";
 import { useArticlesPage } from "./hooks/useArticlesPage";
+import { usePageSeo } from "./hooks/usePageSeo";
 import PaginationBar from "./components/PaginationBar";
 import Admin from "./Admin";
 
@@ -348,6 +349,7 @@ function PageSkeleton({ variant = "home" }: { variant?: "home" | "eredivisie" | 
 //  PÁGINAS
 // ═════════════════════════════════════════════════════════════════════════════
 function HomePage() {
+  usePageSeo({ path: "/" });
   const { standing, nations } = useSiteData();
   const navigate = useNavigate();
 
@@ -422,6 +424,10 @@ function HomePage() {
 }
 
 function EredivisieePage() {
+  usePageSeo({
+    title: "Eredivisie: notícias e classificação | Futebol Holandês",
+    description: "Eredivisie em português: notícias, classificação e tudo sobre Ajax, PSV, Feyenoord e os clubes do campeonato holandês.",
+  });
   const { standing, config } = useSiteData();
   const navigate = useNavigate();
   const [news, setNews] = useState<Article[]>([]);
@@ -489,6 +495,10 @@ function EredivisieePage() {
 }
 
 function SelecaoPage() {
+  usePageSeo({
+    title: "Seleção Holandesa: notícias e jogos | Futebol Holandês",
+    description: "Seleção Holandesa em português: notícias da Oranje, convocação, próximos jogos, artilheiros e Nations League.",
+  });
   const { nations, scorers, convocation, fixtures } = useSiteData();
   const navigate = useNavigate();
   const [news, setNews] = useState<Article[]>([]);
@@ -919,6 +929,14 @@ function ArticlePage() {
   const [related, setRelated] = useState<Article[]>([]);
   const [lightbox, setLightbox] = useState<LightboxData | null>(null);
 
+  const summary = useMemo(() => {
+    if (!article) return undefined;
+    const html = article.bodyHtml || (article.body ?? []).join(" ");
+    const text = new DOMParser().parseFromString(html, "text/html").body.textContent?.replace(/\s+/g, " ").trim();
+    return text ? text.slice(0, 154) : undefined;
+  }, [article]);
+  usePageSeo({ title: article?.title, description: summary, image: article?.image }, Boolean(article));
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (!slug) { setArticle(null); return; }
@@ -1043,6 +1061,11 @@ function CategoryPage() {
     categorySlug ? decodeURIComponent(categorySlug.replace(/-/g, " ")) : ""
   );
 
+  usePageSeo({
+    title: `${realName}: notícias em português | Futebol Holandês`,
+    description: `Notícias de ${realName} em português no Futebol Holandês: jogos, transferências e bastidores do futebol da Holanda.`,
+  });
+
   useEffect(() => {
     const cat = articles.flatMap(a => a.categories).find(c => c.slug === categorySlug);
     if (cat) setRealName(cat.name);
@@ -1095,6 +1118,11 @@ function TeamPage() {
   const [realClub, setRealClub] = useState(
     clubSlug ? decodeURIComponent(clubSlug.replace(/-/g, " ")) : ""
   );
+
+  usePageSeo({
+    title: `${realClub}: notícias em português | Futebol Holandês`,
+    description: `Notícias de ${realClub} em português no Futebol Holandês: jogos, transferências e bastidores do futebol da Holanda.`,
+  });
 
   function toSlug(str: string) {
     return str.toLowerCase()
